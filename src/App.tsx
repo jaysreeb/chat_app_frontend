@@ -1,5 +1,5 @@
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 const API = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const WS = import.meta.env.VITE_WS_URL || 'ws://localhost:3000';
 type User = { id: number; username: string; email?: string };
