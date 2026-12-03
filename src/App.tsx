@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-const API = import.meta.env.VITE_API_URL || 'http://localhost:3000';
-const WS = import.meta.env.VITE_WS_URL || 'ws://localhost:3000';
+
+// const API = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+// const WS = import.meta.env.VITE_WS_URL || 'ws://localhost:3000' ;
+const API = import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:3000');
+const WS = import.meta.env.VITE_WS_URL || (import.meta.env.PROD ? 'wss://://onrender.com' : 'ws://localhost:3000');
+
+
 type User = { id: number; username: string; email?: string };
 type ChatMessage = { id?: number; from?: number; content: string; timeStamp?: string; outgoing?: boolean; status?: string };
 
@@ -115,7 +120,9 @@ export default function App() {
     setDraft(''); setError('');
   }
 
-  if (!token) return <main className="auth-wrap"><section className="auth-card"><div className="mark">m</div><p className="eyebrow">PRIVATE MESSAGING</p><h1>{mode === 'login' ? 'Welcome back.' : 'Create your account.'}</h1><p className="sub">A quiet space for your conversations.</p><form onSubmit={authenticate} className="auth-form">
+  if (!token) return 
+  <main className="auth-wrap">
+  <section className="auth-card"><div className="mark">m</div><p className="eyebrow">PRIVATE MESSAGING</p><h1>{mode === 'login' ? 'Welcome back.' : 'Create your account.'}</h1><p className="sub">A quiet space for your conversations.</p><form onSubmit={authenticate} className="auth-form">
     {mode === 'register' && <label>Username<input required value={username} onChange={e=>setUsername(e.target.value)} autoComplete="username" /></label>}
     <label>Email<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} autoComplete="email" /></label>
     <label>Password<input required type="password" value={password} onChange={e=>setPassword(e.target.value)} autoComplete={mode==='login'?'current-password':'new-password'} /></label>
