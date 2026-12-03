@@ -1,11 +1,10 @@
 export const onRequest: PagesFunction = async (context) => {
   const url = new URL(context.request.url);
-  const targetUrl = `https://onrender.com${url.pathname}${url.search}`;
 
-  return fetch(new Request(targetUrl, {
-    method: context.request.method,
-    headers: context.request.headers,
-    body: context.request.body,
-    redirect: 'manual',
-  }));
+  const targetUrl = new URL(
+    url.pathname + url.search,
+    'https://chat-app-backend-txzl.onrender.com'
+  );
+
+  return fetch(new Request(targetUrl, context.request));
 };
